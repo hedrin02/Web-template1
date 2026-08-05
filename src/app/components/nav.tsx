@@ -42,7 +42,12 @@ function animateScroll(target: number, duration = 1400) {
 export function NavMenu() {
   const [active, setActive] = useState<string | null>(null);
   const [sectionIdx, setSectionIdx] = useState(-1);
+  const [mounted, setMounted] = useState(false);
   const rafRef = useRef(0);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const onScroll = () => {
@@ -144,7 +149,7 @@ export function NavMenu() {
 
   return (
     <>
-      {typeof document !== "undefined" && createPortal(overlay, document.body)}
+      {mounted ? createPortal(overlay, document.body) : null}
 
       <nav className="flex flex-col items-center gap-6 lg:items-end lg:text-right">
         {links.map((link) => (
